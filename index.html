@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jairo — Assistente Jurídico com IA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#051009;color:#fff;overflow-x:hidden}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:640px;background:#0D2A1E;background-image:linear-gradient(rgba(93,202,165,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(93,202,165,0.05) 1px,transparent 1px);background-size:44px 44px;overflow:hidden;position:relative}
+.hero-left{padding:88px 56px 80px;display:flex;flex-direction:column;justify-content:center}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(93,202,165,0.12);border:0.5px solid rgba(93,202,165,0.22);color:#5DCAA5;font-size:11px;letter-spacing:0.07em;padding:5px 16px;border-radius:40px;margin-bottom:28px;width:fit-content}
+.hero-h1{font-size:48px;font-weight:700;color:#fff;line-height:1.1;letter-spacing:-0.025em;margin-bottom:18px}
+.hero-h1 em{color:#5DCAA5;font-style:normal}
+.hero-p{font-size:17px;color:#6B9E89;line-height:1.7;max-width:440px;margin-bottom:44px}
+.cta-block{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.btn-main{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-size:16px;font-weight:700;padding:18px 34px;border-radius:50px;border:none;cursor:pointer;letter-spacing:-0.01em;text-decoration:none;transition: transform 0.2s}
+.btn-main:hover{background:#1ebe5a; transform: translateY(-2px)}
+.btn-main svg{width:22px;height:22px;fill:#fff;flex-shrink:0}
+.cta-urgency{font-size:12px;color:#4A7A65;padding-left:4px}
+.cta-urgency strong{color:#5DCAA5}
+.hero-right{display:flex;align-items:center;justify-content:center;padding:48px;position:relative}
+
+/* PRODUCT MOCKUP - UPDATED DASHBOARD */
+.product-wrap{position:relative;width:100%;max-width:720px}
+.product-frame{background: linear-gradient(135deg, #121a15 0%, #1a150d 100%); border: 1px solid rgba(193, 154, 107, 0.2); border-radius:20px;overflow:hidden;width:100%;box-shadow: 0 30px 80px rgba(0,0,0,0.6);padding:20px}
+.pf-header{padding:0 0 24px 0;display:flex;align-items:center;gap:24px}
+.pf-dots{display:flex;gap:8px;align-items:center}
+.pf-dot{width:12px;height:12px;border-radius:50%}
+/* MacBook Colors */
+.dot-red { background: #FF5F56; box-shadow: 0 0 5px rgba(255, 95, 86, 0.3); }
+.dot-yellow { background: #FFBD2E; box-shadow: 0 0 5px rgba(255, 189, 46, 0.3); }
+.dot-green { background: #27C93F; box-shadow: 0 0 5px rgba(39, 201, 63, 0.3); }
+
+.pf-tabs{display:flex;gap:24px;align-items:center}
+.pf-tab{color:#4A7A65;font-size:13px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;height:32px}
+.pf-tab.active{background:rgba(93,202,165,0.12);color:#5DCAA5;padding:0 16px;border-radius:8px;font-weight:600}
+.pf-body{display:flex;flex-direction:column;gap:20px}
+
+/* Stats Row */
+.pf-stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.pf-stat-card{background:rgba(13,32,24,0.6);border:0.5px solid rgba(193, 154, 107, 0.15);border-radius:14px;padding:18px}
+.pf-stat-label{font-size:10px;color:#8a7a65;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;line-height:1.2}
+.pf-stat-val{font-size:28px;font-weight:700;color:#fff;margin-bottom:4px}
+.pf-stat-sub{font-size:10px;color:#5DCAA5}
+.pf-stat-sub.urgent{color:#EF9F27}
+.pf-stat-sub.open{color:#5DCAA5}
+
+/* Kanban Header */
+.pf-kanban-labels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:4px}
+.pf-kl-item{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#8a7a65;text-transform:uppercase;letter-spacing:0.05em;padding:0 4px}
+.pf-kl-count{color:#5DCAA5;font-weight:600}
+
+/* Kanban Grid */
+.pf-kanban-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.pf-kanban-col{display:flex;flex-direction:column;gap:12px}
+
+/* Cards */
+.pf-card{background:rgba(13,32,24,0.6);border:0.5px solid rgba(193, 154, 107, 0.1);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pf-card-title{font-size:13px;font-weight:600;color:#C8E6DC;line-height:1.4}
+.pf-card-info{font-size:10px;color:#4A7A65}
+.pf-card-tag{align-self:flex-start;font-size:10px;font-weight:600;padding:5px 10px;border-radius:6px;margin-top:4px}
+.tag-orange{background:rgba(239,159,39,0.1);color:#EF9F27}
+.tag-green{background:rgba(93,202,165,0.1);color:#5DCAA5}
+.tag-blue{background:rgba(55,138,221,0.1);color:#60A5FA}
+
+/* Overlaid WhatsApp Image */
+.overlay-whatsapp {
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 320px;
+  height: auto;
+  z-index: 30;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  border: 1px solid rgba(193, 154, 107, 0.3);
+  transform: rotate(2deg);
+  transition: transform 0.3s ease;
+}
+.overlay-whatsapp:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+/* PREMIUM FEATURES SECTION */
+.features-section {
+  padding: 100px 56px;
+  background: radial-gradient(circle at 50% 50%, rgba(13, 42, 30, 1) 0%, rgba(5, 16, 9, 1) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.features-header {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.fh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 24px;
+}
+
+.fh-pill span {
+  width: 6px;
+  height: 6px;
+  background: #5DCAA5;
+  border-radius: 50%;
+}
+
+.fh-h2 {
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.fh-h2 em {
+  font-style: normal;
+  color: #C19A6B; /* Dourado suave */
+}
+
+.fh-p {
+  color: #888;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.feature-card-main {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.feature-card-main:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(93, 202, 165, 0.3);
+  transform: translateX(10px);
+}
+
+.fc-icon-box {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, rgba(13, 42, 30, 1) 0%, rgba(20, 60, 45, 1) 100%);
+  border: 1px solid rgba(93, 202, 165, 0.2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.fc-icon-box svg {
+  width: 32px;
+  height: 32px;
+  stroke: #C19A6B;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.fc-content {
+  flex: 1;
+}
+
+.fc-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.fc-desc {
+  font-size: 15px;
+  color: #888;
+  line-height: 1.5;
+}
+
+.fc-badge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  padding-top: 20px;
+}
+
+.fc-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(93, 202, 165, 0.05);
+  border: 1px solid rgba(93, 202, 165, 0.1);
+  padding: 12px 24px;
+  border-radius: 12px;
+  margin-top: 16px;
+  width: fit-content;
+}
+
+.fc-badge svg {
+  width: 18px;
+  height: 18px;
+  stroke: #5DCAA5;
+}
+
+.fc-badge span {
+  font-size: 13px;
+  color: #5DCAA5;
+  font-weight: 500;
+}
+
+/* BOTTOM CTA */
+.bottom{background:#051009;padding:120px 56px;text-align:center;position:relative}
+.bc-h2{font-size:42px;font-weight:700;color:#fff;margin-bottom:20px}
+.bc-sub{font-size:18px;color:#888;margin-bottom:44px;max-width:500px;margin-left:auto;margin-right:auto}
+.bc-btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-size:18px;font-weight:700;padding:22px 48px;border-radius:60px;text-decoration:none;transition: transform 0.2s}
+.bc-btn:hover{transform: scale(1.05)}
+
+.footer{background:#020805;padding:40px 56px;text-align:center;border-top: 1px solid rgba(255,255,255,0.05)}
+.footer-copy{font-size:13px;color:#444}
+
+/* MOBILE */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr; min-height: auto;}
+  .hero-left{padding:60px 24px; text-align: center; align-items: center;}
+  .hero-h1{font-size:36px}
+  .hero-right{padding:20px 24px 100px; display: flex !important;}
+  .product-wrap{max-width: 100%;}
+  
+  .pf-stats-row{gap: 8px;}
+  .pf-stat-val{font-size: 20px;}
+  .pf-kanban-labels, .pf-kanban-grid { gap: 8px; }
+  .pf-card-title { font-size: 11px; }
+
+  .overlay-whatsapp { width: 220px; bottom: -20px; right: 0; }
+
+  .fh-h2 { font-size: 32px; }
+  .feature-card-main { flex-direction: column; text-align: center; padding: 32px 24px; gap: 20px; }
+  .feature-card-main:hover { transform: translateY(-5px); }
+  .fc-badge { margin: 16px auto 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-pill">Assistente jurídico com IA</div>
+    <h1 class="hero-h1">Gestão jurídica<br>completa, <em>direto<br>pelo WhatsApp</em></h1>
+    <p class="hero-p">Processos, prazos, cobranças e redação de peças — tudo automatizado. Sem sistemas novos, sem treinamento.</p>
+    <div class="cta-block">
+      <a class="btn-main" href="https://wa.me/5511968169883?text=Gostaria%20de%20uma%20demonstra%C3%A7%C3%A3o%20do%20JAIRO" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.522 5.855L.057 23.386a.5.5 0 00.613.601l5.39-1.43A11.951 11.951 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.127-1.42l-.368-.214-3.78 1.003.995-3.696-.23-.376A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Quero uma demonstração
+      </a>
+      <div class="cta-urgency"><strong>Resposta imediata</strong> · Sem compromisso</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="product-wrap">
+      <div class="product-frame">
+        <div class="pf-header">
+          <div class="pf-dots">
+            <div class="pf-dot dot-red"></div>
+            <div class="pf-dot dot-yellow"></div>
+            <div class="pf-dot dot-green"></div>
+          </div>
+          <div class="pf-tabs">
+            <div class="pf-tab active">Processos</div>
+            <div class="pf-tab">Agenda</div>
+            <div class="pf-tab">Financeiro</div>
+          </div>
+        </div>
+        
+        <div class="pf-body">
+          <!-- Stats Row -->
+          <div class="pf-stats-row">
+            <div class="pf-stat-card">
+              <div class="pf-stat-label">Processos<br>Ativos</div>
+              <div class="pf-stat-val">47</div>
+              <div class="pf-stat-sub">+3 esta semana</div>
+            </div>
+            <div class="pf-stat-card">
+              <div class="pf-stat-label">Prazos<br>Hoje</div>
+              <div class="pf-stat-val">12</div>
+              <div class="pf-stat-sub urgent">2 urgentes</div>
+            </div>
+            <div class="pf-stat-card">
+              <div class="pf-stat-label">Honorários</div>
+              <div class="pf-stat-val">R$34k</div>
+              <div class="pf-stat-sub open">em aberto</div>
+            </div>
+          </div>
+
+          <!-- Kanban Headers -->
+          <div class="pf-kanban-labels">
+            <div class="pf-kl-item">Aguardando <span class="pf-kl-count">14</span></div>
+            <div class="pf-kl-item">Em Andamento <span class="pf-kl-count">21</span></div>
+            <div class="pf-kl-item">Concluídos <span class="pf-kl-count">12</span></div>
+          </div>
+
+          <!-- Kanban Grid -->
+          <div class="pf-kanban-grid">
+            <div class="pf-kanban-col">
+              <div class="pf-card">
+                <div class="pf-card-title">Silva vs Construtora</div>
+                <div class="pf-card-info">TJSP · Cível</div>
+                <div class="pf-card-tag tag-orange">Prazo: 2 dias</div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-card-title">Reclamação trab.</div>
+                <div class="pf-card-info">TRT2 · Trabalhista</div>
+                <div class="pf-card-tag tag-blue">Aguardando</div>
+              </div>
+            </div>
+            <div class="pf-kanban-col">
+              <div class="pf-card">
+                <div class="pf-card-title">Inventário Rocha</div>
+                <div class="pf-card-info">TJSP · Família</div>
+                <div class="pf-card-tag tag-green">Nova movim.</div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-card-title">Recurso Apelação</div>
+                <div class="pf-card-info">TRF3 · Tributário</div>
+                <div class="pf-card-tag tag-blue">Em revisão</div>
+              </div>
+            </div>
+            <div class="pf-kanban-col">
+              <div class="pf-card">
+                <div class="pf-card-title">Acordo Judicial</div>
+                <div class="pf-card-info">Cível · Finalizado</div>
+                <div class="pf-card-tag tag-green">Encerrado</div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-card-title">Habeas corpus</div>
+                <div class="pf-card-info">Criminal</div>
+                <div class="pf-card-tag tag-green">Deferido</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlaid WhatsApp Image -->
+      <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663108465304/zembBRtOzrRnDGOH.png" alt="WhatsApp Jairo" class="overlay-whatsapp">
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM FEATURES SECTION -->
+<section class="features-section">
+  <div class="features-header">
+    <div class="fh-pill"><span></span> CRM Jurídico</div>
+    <h2 class="fh-h2">Gestão completa.<br>Foco no que <em>importa:</em><br>seus clientes e suas causas.</h2>
+    <p class="fh-p">O Jairo cuida do operacional enquanto você foca no que realmente faz a diferença.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card-main">
+      <div class="fc-icon-box">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+      </div>
+      <div class="fc-content">
+        <h3 class="fc-title">Monitoramento de processos</h3>
+        <p class="fc-desc">TJSP, TRT2, TRT15, TRF3 e TRF4 em tempo real. Aviso automático em qualquer movimentação.</p>
+      </div>
+    </div>
+
+    <div class="feature-card-main">
+      <div class="fc-icon-box">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </div>
+      <div class="fc-content">
+        <h3 class="fc-title">Agenda com lembretes</h3>
+        <p class="fc-desc">Audiências e prazos gerenciados com lembretes 24h e 1h antes — nenhuma data perdida.</p>
+      </div>
+    </div>
+
+    <div class="feature-card-main">
+      <div class="fc-icon-box">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+      </div>
+      <div class="fc-content">
+        <h3 class="fc-title">Redação de peças</h3>
+        <p class="fc-desc">Petições, contestações, recursos e habeas corpus entregues em Word, prontos para assinar.</p>
+      </div>
+    </div>
+
+    <div class="feature-card-main">
+      <div class="fc-icon-box">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <div class="fc-content">
+        <h3 class="fc-title">Financeiro completo</h3>
+        <p class="fc-desc">Honorários, DRE e fluxo de caixa. Alertas de vencimento automáticos para você e seus clientes.</p>
+      </div>
+    </div>
+
+    <div class="fc-badge-container">
+      <h3 class="fc-title" style="color: #C19A6B;">Mais controle, mais segurança, mais liberdade para você advogar.</h3>
+      <p class="fc-desc">Tudo o que você precisa, em um só lugar.</p>
+      <div class="fc-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>Segurança, automação e inteligência</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom">
+  <h2 class="bc-h2">Veja o Jairo funcionando agora</h2>
+  <p class="bc-sub">Clique abaixo e fale diretamente com nossa equipe. Em minutos você entende como o Jairo vai transformar seu escritório.</p>
+  <a class="bc-btn" href="https://wa.me/5511968169883?text=Gostaria%20de%20falar%20com%20o%20jairo" target="_blank">
+    <svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:#fff;margin-right:12px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.522 5.855L.057 23.386a.5.5 0 00.613.601l5.39-1.43A11.951 11.951 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.127-1.42l-.368-.214-3.78 1.003.995-3.696-.23-.376A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    falar com jairo
+  </a>
+</section>
+
+<footer class="footer">
+  <span class="footer-copy">© 2026 · Todos os direitos reservados</span>
+</footer>
+
+</body>
+</html>
