@@ -15,6 +15,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .hero-h1{font-size:48px;font-weight:700;color:#fff;line-height:1.1;letter-spacing:-0.025em;margin-bottom:18px}
 .hero-h1 em{color:#5DCAA5;font-style:normal}
 .hero-p{font-size:17px;color:#6B9E89;line-height:1.7;max-width:440px;margin-bottom:44px}
+.hero-p strong{color:#9ECFBE;font-weight:600}
 .cta-block{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .btn-main{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-size:16px;font-weight:700;padding:18px 34px;border-radius:50px;border:none;cursor:pointer;letter-spacing:-0.01em;text-decoration:none;transition: transform 0.2s}
 .btn-main:hover{background:#1ebe5a; transform: translateY(-2px)}
@@ -29,7 +30,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .pf-header{padding:0 0 24px 0;display:flex;align-items:center;gap:24px}
 .pf-dots{display:flex;gap:8px;align-items:center}
 .pf-dot{width:12px;height:12px;border-radius:50%}
-/* MacBook Colors */
 .dot-red { background: #FF5F56; box-shadow: 0 0 5px rgba(255, 95, 86, 0.3); }
 .dot-yellow { background: #FFBD2E; box-shadow: 0 0 5px rgba(255, 189, 46, 0.3); }
 .dot-green { background: #27C93F; box-shadow: 0 0 5px rgba(39, 201, 63, 0.3); }
@@ -39,7 +39,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .pf-tab.active{background:rgba(93,202,165,0.12);color:#5DCAA5;padding:0 16px;border-radius:8px;font-weight:600}
 .pf-body{display:flex;flex-direction:column;gap:20px}
 
-/* Stats Row */
 .pf-stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .pf-stat-card{background:rgba(13,32,24,0.6);border:0.5px solid rgba(193, 154, 107, 0.15);border-radius:14px;padding:18px}
 .pf-stat-label{font-size:10px;color:#8a7a65;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;line-height:1.2}
@@ -48,16 +47,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .pf-stat-sub.urgent{color:#EF9F27}
 .pf-stat-sub.open{color:#5DCAA5}
 
-/* Kanban Header */
 .pf-kanban-labels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:4px}
 .pf-kl-item{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#8a7a65;text-transform:uppercase;letter-spacing:0.05em;padding:0 4px}
 .pf-kl-count{color:#5DCAA5;font-weight:600}
 
-/* Kanban Grid */
 .pf-kanban-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .pf-kanban-col{display:flex;flex-direction:column;gap:12px}
 
-/* Cards */
 .pf-card{background:rgba(13,32,24,0.6);border:0.5px solid rgba(193, 154, 107, 0.1);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .pf-card-title{font-size:13px;font-weight:600;color:#C8E6DC;line-height:1.4}
 .pf-card-info{font-size:10px;color:#4A7A65}
@@ -66,7 +62,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .tag-green{background:rgba(93,202,165,0.1);color:#5DCAA5}
 .tag-blue{background:rgba(55,138,221,0.1);color:#60A5FA}
 
-/* Overlaid WhatsApp Image */
 .overlay-whatsapp {
   position: absolute;
   bottom: -40px;
@@ -131,7 +126,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
 .fh-h2 em {
   font-style: normal;
-  color: #C19A6B; /* Dourado suave */
+  color: #C19A6B;
 }
 
 .fh-p {
@@ -278,13 +273,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-pill">Assistente jurídico com IA</div>
-    <h1 class="hero-h1">Gestão jurídica<br>completa, <em>direto<br>pelo WhatsApp</em></h1>
-    <p class="hero-p">Processos, prazos, cobranças e redação de peças — tudo automatizado. Sem sistemas novos, sem treinamento.</p>
+
+    <!-- PILL: espelha exatamente o que o lead buscou -->
+    <div class="hero-pill">IA jurídica para advogados</div>
+
+    <!-- H1: confirma que chegou no lugar certo. começa com o termo buscado,
+         termina revelando o diferencial que ele não esperava encontrar -->
+    <h1 class="hero-h1">A IA jurídica<br>que trabalha<br><em>no seu escritório</em></h1>
+
+    <!-- SUBHEADLINE: entrega a surpresa. ele veio buscando um ChatGPT jurídico
+         e descobre que o Jairo monitora tribunal, redige a peça e ainda avisa pelo WhatsApp.
+         nenhum travessão. cada benefício separado por ponto para criar ritmo de leitura. -->
+    <p class="hero-p">
+      O Jairo redige suas petições. Monitora seus processos no TJSP e TRTs em tempo real.
+      Avisa seus prazos antes de vencer. <strong>Tudo pelo WhatsApp, sem sistema novo para aprender.</strong>
+    </p>
+
     <div class="cta-block">
       <a class="btn-main" href="https://wa.me/5511968169883?text=Gostaria%20de%20uma%20demonstra%C3%A7%C3%A3o%20do%20JAIRO" target="_blank">
         <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.522 5.855L.057 23.386a.5.5 0 00.613.601l5.39-1.43A11.951 11.951 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.127-1.42l-.368-.214-3.78 1.003.995-3.696-.23-.376A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-        Quero uma demonstração
+        Ver o Jairo funcionando
       </a>
       <div class="cta-urgency"><strong>Resposta imediata</strong> · Sem compromisso</div>
     </div>
@@ -307,7 +315,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         </div>
         
         <div class="pf-body">
-          <!-- Stats Row -->
           <div class="pf-stats-row">
             <div class="pf-stat-card">
               <div class="pf-stat-label">Processos<br>Ativos</div>
@@ -326,14 +333,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             </div>
           </div>
 
-          <!-- Kanban Headers -->
           <div class="pf-kanban-labels">
             <div class="pf-kl-item">Aguardando <span class="pf-kl-count">14</span></div>
             <div class="pf-kl-item">Em Andamento <span class="pf-kl-count">21</span></div>
             <div class="pf-kl-item">Concluídos <span class="pf-kl-count">12</span></div>
           </div>
 
-          <!-- Kanban Grid -->
           <div class="pf-kanban-grid">
             <div class="pf-kanban-col">
               <div class="pf-card">
@@ -375,7 +380,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         </div>
       </div>
 
-      <!-- Overlaid WhatsApp Image -->
       <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663108465304/zembBRtOzrRnDGOH.png" alt="WhatsApp Jairo" class="overlay-whatsapp">
     </div>
   </div>
@@ -406,7 +410,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       </div>
       <div class="fc-content">
         <h3 class="fc-title">Agenda com lembretes</h3>
-        <p class="fc-desc">Audiências e prazos gerenciados com lembretes 24h e 1h antes — nenhuma data perdida.</p>
+        <p class="fc-desc">Audiências e prazos gerenciados com lembretes 24h e 1h antes. Nenhuma data perdida.</p>
       </div>
     </div>
 
